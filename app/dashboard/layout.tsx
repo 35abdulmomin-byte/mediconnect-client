@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { HiCalendar, HiHome, HiLogout, HiMenu, HiSearch, HiViewGrid, HiX } from "react-icons/hi";
+import { HiCalendar, HiCreditCard, HiHome, HiLogout, HiMenu, HiSearch, HiViewGrid, HiX } from "react-icons/hi";
 import { authClient } from "@/lib/auth-client";
 
 type Item = { href: string; label: string; Icon: React.ComponentType<{ className?: string }> };
@@ -13,8 +13,12 @@ const menus: Record<string, Item[]> = {
   patient: [
     { href: "/dashboard/patient/appointments", label: "My appointments", Icon: HiCalendar },
     { href: "/doctors", label: "Find doctors", Icon: HiSearch },
+    { href: "/dashboard/patient/payments", label: "Payments", Icon: HiCreditCard },
   ],
-  doctor: [{ href: "/dashboard/doctor/appointments", label: "Appointments", Icon: HiCalendar }],
+  doctor: [
+    { href: "/dashboard/doctor/appointments", label: "Appointments", Icon: HiCalendar },
+    { href: "/dashboard/doctor/payments", label: "Payments", Icon: HiCreditCard },
+  ],
   admin: [{ href: "/dashboard/admin", label: "Overview", Icon: HiViewGrid }],
 };
 

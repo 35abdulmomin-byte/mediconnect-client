@@ -110,6 +110,17 @@ export default function AppointmentList({ role }: { role: "patient" | "doctor" }
     }
   }
 
+  async function pay(id: string) {
+    setBusy(id);
+    try {
+      const r = await api("/api/payments/checkout", "POST", { appointmentId: id });
+      window.location.assign(r.url);
+    } catch (error) {
+      toast.error((error as Error).message);
+      setBusy("");
+    }
+  }
+
   const list = tab === "all" ? items : items.filter((a) => groups[tab].includes(a.status));
   const count = (key: string) => (key === "all" ? items.length : items.filter((a) => groups[key].includes(a.status)).length);
 
@@ -182,6 +193,11 @@ export default function AppointmentList({ role }: { role: "patient" | "doctor" }
                     {!isDoctor && a.status === "pending" && (
                       <button type="button" disabled={busy === a._id} onClick={() => update(a._id, "cancel", undefined, "Cancel this appointment request?")} className={btnDanger}>
                         Cancel request
+                      </button>
+                    )}
+                    {!isDoctor && awaiting && (
+                      <button type="button" disabled={busy === a._id} onClick={() => pay(a._id)} className={btnPrimary}>
+                        {busy === a._id ? "Opening payment..." : `Pay ${a.fee} BDT`}
                       </button>
                     )}
 
