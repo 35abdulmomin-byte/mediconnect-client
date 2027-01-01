@@ -46,6 +46,8 @@ const badgeStyles: Record<string, string> = {
   refunded: "bg-slate-200 text-slate-700",
   approved: "bg-emerald-100 text-emerald-800",
   suspended: "bg-slate-200 text-slate-700",
+  active: "bg-emerald-100 text-emerald-800",
+  inactive: "bg-rose-100 text-rose-800",
 };
 
 export function StatusBadge({ status }: { status: string }) {
