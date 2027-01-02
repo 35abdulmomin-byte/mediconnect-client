@@ -25,6 +25,14 @@ export default function DoctorsPage() {
   const [specialties, setSpecialties] = useState<Specialty[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Home page থেকে আসা search বা specialty ঠিকানা থেকে পড়া হয়
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const search = params.get("search") || "";
+    const specialty = params.get("specialty") || "";
+    if (search || specialty) setFilters((f) => ({ ...f, search, specialty }));
+  }, []);
+
   useEffect(() => {
     api("/api/specialties").then((r) => setSpecialties(r.data)).catch(() => toast.error("Could not load specialties"));
   }, []);
