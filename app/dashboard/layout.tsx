@@ -13,11 +13,13 @@ type Item = { href: string; label: string; Icon: React.ComponentType<{ className
 
 const menus: Record<string, Item[]> = {
   patient: [
+    { href: "/dashboard/patient", label: "Overview", Icon: HiViewGrid },
     { href: "/dashboard/patient/appointments", label: "My appointments", Icon: HiCalendar },
     { href: "/doctors", label: "Find doctors", Icon: HiSearch },
     { href: "/dashboard/patient/payments", label: "Payments", Icon: HiCreditCard },
   ],
   doctor: [
+    { href: "/dashboard/doctor", label: "Overview", Icon: HiViewGrid },
     { href: "/dashboard/doctor/appointments", label: "Appointments", Icon: HiCalendar },
     { href: "/dashboard/doctor/payments", label: "Payments", Icon: HiCreditCard },
     { href: "/dashboard/doctor/profile", label: "My profile", Icon: HiUser },

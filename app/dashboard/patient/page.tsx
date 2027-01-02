@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import Overview from "@/components/Overview";
 
-export default function PatientDashboardPage() {
-  redirect("/dashboard/patient/appointments");
+export default function OverviewPage() {
+  return <Overview />;
 }
