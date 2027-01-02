@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Nunito_Sans, Outfit } from "next/font/google";
 import { Toaster } from "react-hot-toast";
+import ChatAssistant from "@/components/ChatAssistant";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <ChatAssistant />
         <Toaster position="top-right" />
       </body>
     </html>
